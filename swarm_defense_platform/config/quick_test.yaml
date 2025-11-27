@@ -1,0 +1,19 @@
+# Quick Test Config
+# Fast simulation for testing
+# Inherits from default_config.yaml
+
+# Override only necessary fields
+simulation:
+  name: "QuickTest"
+  description: "Quick test simulation"
+  random_seed: 42
+  max_steps: 1000  # Short simulation
+  max_time: 50.0
+
+output:
+  base_directory: "results/quick_test"
+  generate_visualizations: true
+
+logging:
+  verbose: true
+  progress_interval: 100

@@ -1,0 +1,32 @@
+# Aggressive Attack Scenario
+# Red and Grey swarms use aggressive algorithms
+
+simulation:
+  name: "AggressiveAttack"
+  description: "Aggressive attackers vs defensive formation"
+  random_seed: 123
+
+swarms:
+  blue:
+    algorithm: "formation"
+    algorithm_params:
+      defense_radius: 20.0  # Tighter defense
+      formation_stiffness: 2.0  # More rigid formation
+
+  red:
+    algorithm: "simple_rl"
+    algorithm_params:
+      engagement_preference: 0.9  # Very aggressive
+      exploration_rate: 0.05
+
+  grey:
+    algorithm: "simple_rl"
+    algorithm_params:
+      engagement_preference: 0.9
+      exploration_rate: 0.05
+
+environment:
+  combat_damage_rate: 0.15  # Higher damage rate
+
+output:
+  base_directory: "results/aggressive_attack"

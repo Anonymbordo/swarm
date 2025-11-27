@@ -200,8 +200,16 @@ class BattleVisualizer:
 
         # Asset health over time
         ax = axes[0, 1]
-        ax.plot(time, history['asset1_health'], 'g-', label='Primary Base', linewidth=2)
-        ax.plot(time, history['asset2_health'], 'orange', label='Secondary Outpost', linewidth=2)
+
+        # Find asset health keys (flexible naming)
+        asset_keys = [k for k in history.keys() if 'asset' in k and 'health' in k]
+        colors = ['g', 'orange', 'purple', 'brown']
+
+        for i, key in enumerate(asset_keys):
+            color = colors[i % len(colors)]
+            label = f'Asset {i+1}'
+            ax.plot(time, history[key], color=color, label=label, linewidth=2)
+
         ax.axhline(y=0, color='red', linestyle='--', alpha=0.5)
         ax.set_xlabel('Time (s)')
         ax.set_ylabel('Health Points')

@@ -1,0 +1,182 @@
+# Swarm Defense Platform - Simulation Configuration
+# Default configuration for three-swarm battle scenario
+
+simulation:
+  name: "DefaultBattle"
+  description: "Standard three-swarm battle scenario"
+  random_seed: 42
+  max_steps: 10000
+  max_time: 300.0  # seconds
+  dt: 0.05  # time step in seconds
+
+environment:
+  bounds:
+    x_max: 200.0  # meters
+    y_max: 200.0
+    z_max: 80.0
+  combat_damage_rate: 0.12  # damage per second during engagement
+  collision_damage: 0.3  # damage on collision (0.0-1.0)
+
+# Ground Assets Configuration
+ground_assets:
+  asset1:
+    name: "Primary Base"
+    position: [50.0, 50.0, 0.0]
+    max_health: 100.0
+    detection_radius: 80.0
+    defense_radius: 30.0
+    critical_radius: 12.0
+    mobile: false
+
+  asset2:
+    name: "Secondary Outpost"
+    position: [150.0, 150.0, 0.0]
+    max_health: 80.0
+    detection_radius: 60.0
+    defense_radius: 25.0
+    critical_radius: 10.0
+    mobile: false
+
+# Drone Physical Parameters
+drone_params:
+  mass: 1.5  # kg
+  max_thrust: 25.0  # N
+  max_velocity: 15.0  # m/s
+  max_acceleration: 10.0  # m/s^2
+  max_angular_velocity: 3.14159  # rad/s
+  drag_coefficient: 0.1
+  collision_radius: 0.5  # meters
+  detection_range: 50.0  # meters
+  engagement_range: 10.0  # meters for combat
+
+# Swarm Configurations
+swarms:
+  blue:
+    team: "blue"
+    num_drones: 4
+    mission_type: "defend"
+    objective: "asset1"  # which ground asset to defend/attack
+    algorithm: "formation"  # boids, potential_field, formation, simple_rl
+
+    # Initial formation
+    initial_formation:
+      type: "defensive_circle"  # defensive_circle, line, wedge, random
+      center: [50.0, 50.0, 12.0]  # x, y, z
+      radius: 25.0
+      altitude: 12.0
+      spread: 0.0  # randomness in positioning
+
+    # Algorithm-specific parameters
+    algorithm_params:
+      # Formation Control params
+      position_gain: 2.0
+      velocity_gain: 1.0
+      formation_spacing: 8.0
+      formation_stiffness: 1.5
+      approach_speed: 10.0
+      defense_radius: 25.0
+      max_speed: 12.0
+
+  red:
+    team: "red"
+    num_drones: 4
+    mission_type: "attack"
+    objective: "asset1"
+    algorithm: "boids"
+
+    initial_formation:
+      type: "attack_wedge"
+      target: [50.0, 50.0, 0.0]  # attack from this direction
+      distance: 60.0
+      altitude: 15.0
+      spread: 10.0
+
+    algorithm_params:
+      # Boids params
+      separation_radius: 5.0
+      alignment_radius: 10.0
+      cohesion_radius: 15.0
+      separation_weight: 2.0
+      alignment_weight: 1.0
+      cohesion_weight: 1.0
+      objective_weight: 1.5
+      threat_avoidance_weight: 2.5
+      threat_detection_radius: 20.0
+      max_speed: 12.0
+      cruise_speed: 8.0
+      defense_radius: 25.0
+      attack_approach_distance: 15.0
+
+  grey:
+    team: "grey"
+    num_drones: 4
+    mission_type: "attack"
+    objective: "asset2"
+    algorithm: "boids"
+
+    initial_formation:
+      type: "attack_wedge"
+      target: [150.0, 150.0, 0.0]
+      distance: 50.0
+      altitude: 18.0
+      spread: 12.0
+
+    algorithm_params:
+      separation_radius: 5.0
+      alignment_radius: 10.0
+      cohesion_radius: 15.0
+      separation_weight: 2.0
+      alignment_weight: 1.0
+      cohesion_weight: 1.0
+      objective_weight: 1.5
+      threat_avoidance_weight: 2.5
+      threat_detection_radius: 20.0
+      max_speed: 12.0
+      cruise_speed: 8.0
+
+# Output Configuration
+output:
+  base_directory: "results"
+  save_snapshots: true
+  snapshot_interval: 5.0  # seconds
+  generate_visualizations: true
+  export_json: true
+  export_csv: true
+  save_trajectory_data: false
+
+# Visualization Settings
+visualization:
+  enable_2d: true
+  enable_3d: true
+  enable_history_plots: true
+  enable_metrics_plots: true
+  dpi: 150
+  figure_size: [12, 10]
+  show_defense_zones: true
+  show_velocity_vectors: true
+  animation_fps: 30
+
+# Evaluation Settings
+evaluation:
+  enable: true
+  detailed_metrics: true
+
+  # Metric weights for overall score
+  metric_weights:
+    mission_success: 0.35
+    combat_effectiveness: 0.25
+    efficiency: 0.15
+    robustness: 0.15
+    formation_quality: 0.10
+
+  # Statistical analysis
+  confidence_level: 0.95
+  comparison_test: "anova"  # anova, t-test, wilcoxon
+
+# Logging
+logging:
+  console_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file_level: "DEBUG"
+  log_file: "simulation.log"
+  verbose: true
+  progress_interval: 200  # steps between progress updates

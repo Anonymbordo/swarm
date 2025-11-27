@@ -1,0 +1,28 @@
+# Algorithm Comparison Experiment
+# Designed for comparing multiple algorithms systematically
+
+simulation:
+  name: "AlgorithmComparison"
+  description: "Systematic comparison of all swarm algorithms"
+  random_seed: 42
+
+# Test matrix - will run all combinations
+test_matrix:
+  blue_algorithms: ["boids", "potential_field", "formation", "simple_rl"]
+  red_algorithms: ["boids", "potential_field"]
+  grey_algorithms: ["boids"]
+
+  num_runs_per_config: 10
+  random_seeds: [42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021]
+
+output:
+  base_directory: "results/algorithm_comparison"
+  generate_visualizations: true
+  export_json: true
+  export_csv: true
+
+evaluation:
+  enable: true
+  detailed_metrics: true
+  statistical_analysis: true
+  generate_comparison_report: true
